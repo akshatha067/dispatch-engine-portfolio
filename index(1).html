@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concurrent Service Request and Dispatch Engine · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { theme: { extend: { fontFamily: {
+  serif: ['Newsreader', 'Georgia', 'serif'],
+  sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background: #f7f6f1; color: #0f1b3d; }
+  .side { background: linear-gradient(180deg, #0a1530 0%, #12234f 100%); }
+  .hero { background: linear-gradient(120deg, #0f2557 0%, #1a3a7a 60%, #2c5aa0 100%); }
+  .nav-link { display: block; padding: .5rem .75rem .5rem 1rem; border-radius: .5rem; color: #c7d4f0; font-size: .875rem; line-height: 1.25rem; }
+  .nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .nav-link.active { background: #223f87; color: #fff; border-left: 4px solid #fbbf24; font-weight: 500; }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(90deg); }
+  .chev { transition: transform .15s; }
+  section { scroll-margin-top: 5.5rem; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="side hidden lg:flex fixed inset-y-0 left-0 w-[300px] flex-col text-white">
+  <div class="p-6 pb-4">
+    <div class="flex items-start gap-3">
+      <div class="h-12 w-12 shrink-0 rounded-xl border border-white/20 bg-white/5 flex items-center justify-center">
+        <div class="h-5 w-5 rounded-sm border-2 border-yellow-300"></div>
+      </div>
+      <div>
+        <p class="font-serif text-xl font-semibold leading-tight">KLE Technological University</p>
+        <p class="mt-1 text-[11px] tracking-[.2em] text-blue-200">FOUNDATION INTEGRATION</p>
+      </div>
+    </div>
+    <div class="mt-7 flex items-center justify-between">
+      <p class="text-[11px] tracking-[.2em] text-blue-200">PROJECT PORTFOLIO</p>
+      <span class="rounded-md bg-amber-100 px-2 py-1 text-xs font-bold text-blue-900">CS · AI</span>
+    </div>
+    <input id="search" type="search" placeholder="⌕  Find a section…" class="mt-4 w-full rounded-lg border border-white/20 bg-white/5 px-3 py-3 text-sm text-white placeholder-blue-200 outline-none focus:border-amber-300">
+  </div>
+  <nav class="flex-1 overflow-y-auto px-5 pb-6">
+    <a href="#overview" class="nav-link active" data-s="overview">▦&nbsp; Overview</a>
+    <a href="#team" class="nav-link mt-1" data-s="team and roles">♙&nbsp; Team and roles</a>
+    <div class="mt-5 mb-2 flex justify-between px-3 text-[11px] tracking-[.2em] text-blue-200"><span>DESIGN JOURNEY</span><span>8</span></div>
+    <a href="#j1" class="nav-link" data-s="01 problem definition and need identification">01&nbsp; Problem Definition and Need Identification</a>
+    <a href="#j2" class="nav-link" data-s="02 requirements engineering and acceptance criteria">02&nbsp; Requirements Engineering and Acceptance Criteria</a>
+    <a href="#j3" class="nav-link" data-s="03 system architecture">03&nbsp; System Architecture</a>
+    <a href="#j4" class="nav-link" data-s="04 data model and api design">04&nbsp; Data Model and API Design</a>
+    <a href="#j5" class="nav-link" data-s="05 algorithm and business logic">05&nbsp; Algorithm and Business Logic</a>
+    <a href="#j6" class="nav-link" data-s="06 implementation and version control discipline">06&nbsp; Implementation and Version Control Discipline</a>
+    <a href="#j7" class="nav-link" data-s="07 testing and validation">07&nbsp; Testing and Validation</a>
+    <a href="#j8" class="nav-link" data-s="08 documented improvement">08&nbsp; Documented Improvement</a>
+  </nav>
+</aside>
+
+<!-- Main -->
+<div class="lg:ml-[300px]">
+  <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-4 lg:px-12">
+    <p class="text-sm text-slate-500"><span class="hidden sm:inline">Computer Science › </span>Dispatch Engine › <span class="text-slate-700">Overview</span></p>
+    <div class="flex items-center gap-4">
+      <span class="hidden sm:inline text-xs text-emerald-700">● Showcase view</span>
+      <a href="#" class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-blue-900 hover:bg-slate-50">↗ GitHub repository</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-12 px-6 py-8 lg:px-12">
+
+    <!-- Hero -->
+    <section id="overview" class="hero relative overflow-hidden rounded-3xl p-8 text-white md:p-12">
+      <div class="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border-[40px] border-white/5"></div>
+      <p class="text-xs tracking-[.2em] text-blue-200">TEAM 15 · THEME 6</p>
+      <h1 class="mt-3 font-serif text-4xl font-medium leading-tight md:text-6xl">Concurrent Service Request and Dispatch Engine</h1>
+      <p class="mt-5 max-w-3xl leading-relaxed text-blue-100">Theme: Concurrent and Transactional Systems · Product: Service Request and Dispatch web app. The system handles many simultaneous service requests, matches them to technicians by availability, skill and workload, and guards every assignment with synchronization and database transactions so no technician is ever double-booked.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="#journey" class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-blue-900 hover:bg-blue-50">Explore design journey →</a>
+        <a href="#" class="rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold hover:bg-white/10">View code ↗</a>
+      </div>
+    </section>
+
+    <!-- KPI -->
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border-t-4 border-blue-900 bg-white p-6 shadow-sm"><p class="text-[11px] tracking-[.15em] text-slate-500">DESIGN BLOCKS STARTED</p><p class="mt-2 font-serif text-4xl text-blue-900">5 / 8</p><p class="mt-1 text-sm text-slate-500">Progress recorded by the team</p></div>
+      <div class="rounded-2xl border-t-4 border-blue-500 bg-white p-6 shadow-sm"><p class="text-[11px] tracking-[.15em] text-slate-500">REQUIREMENTS DOCUMENTED</p><p class="mt-2 font-serif text-4xl text-blue-900">9 + 5</p><p class="mt-1 text-sm text-slate-500">Functional + non-functional</p></div>
+      <div class="rounded-2xl border-t-4 border-amber-400 bg-white p-6 shadow-sm"><p class="text-[11px] tracking-[.15em] text-slate-500">ENGINES DEFINED</p><p class="mt-2 font-serif text-4xl text-blue-900">4</p><p class="mt-1 text-sm text-slate-500">Each with one owner and a KPI</p></div>
+      <div class="rounded-2xl border-t-4 border-yellow-300 bg-white p-6 shadow-sm"><p class="text-[11px] tracking-[.15em] text-slate-500">TARGET DUPLICATE ASSIGNMENTS</p><p class="mt-2 font-serif text-4xl text-blue-900">0</p><p class="mt-1 text-sm text-slate-500">100% assignment consistency</p></div>
+    </section>
+
+    <!-- Tech stack -->
+    <section>
+      <h2 class="flex items-center gap-3 font-serif text-3xl text-blue-950"><span class="h-9 w-1 rounded bg-gradient-to-b from-blue-800 to-amber-400"></span>Tech stack</h2>
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium text-blue-950">
+        <span class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5">HTML + Tailwind CSS</span><span class="text-amber-500">→</span>
+        <span class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5">Java / Python / JavaScript</span><span class="text-amber-500">→</span>
+        <span class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5">Threads · Mutex · Locks</span><span class="text-amber-500">→</span>
+        <span class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5">MySQL transactions</span><span class="text-amber-500">←</span>
+        <span class="rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5">Sample request data</span>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs text-slate-600">
+        <span class="rounded-full bg-white px-3 py-1 border border-slate-200">VS Code</span>
+        <span class="rounded-full bg-white px-3 py-1 border border-slate-200">GitHub</span>
+        <span class="rounded-full bg-white px-3 py-1 border border-slate-200">Postman</span>
+        <span class="rounded-full bg-white px-3 py-1 border border-slate-200">Pthreads / OpenMP</span>
+        <span class="rounded-full bg-white px-3 py-1 border border-slate-200">REST-style calls</span>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section id="journey">
+      <h2 class="flex items-center gap-3 font-serif text-3xl text-blue-950"><span class="h-9 w-1 rounded bg-gradient-to-b from-blue-800 to-amber-400"></span>Engineering design journey</h2>
+      <p class="mt-2 text-slate-500">Open any block to see the team’s reasoning, design, evidence and learning. Incomplete work is marked as such.</p>
+
+      <div id="blocks" class="mt-5 space-y-3">
+
+        <details id="j1" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="01 problem definition and need identification">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">01</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Problem Definition and Need Identification</span>
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">Complete · Gate 0</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-3 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <p><b>Problem statement.</b> Multiple service requests and updates may occur simultaneously, causing conflicting assignments, duplicate updates, delayed or overlooked requests and inconsistent request information.</p>
+            <p><b>Stakeholders.</b> Requester, Dispatcher, Worker (high influence); Service Supervisor and System Administrator (medium).</p>
+            <p><b>Key bottlenecks.</b> Simultaneous arrivals · conflicting assignments · duplicate updates · difficult status tracking · no consolidated monitoring · manual user management.</p>
+            <p><b>Foundations.</b> DSA, DBMS, OS, Software Engineering, Web Technologies &amp; Networks, Discrete Mathematics.</p>
+          </div>
+        </details>
+
+        <details id="j2" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="02 requirements engineering and acceptance criteria">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">02</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Requirements Engineering and Acceptance Criteria</span>
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">Complete · Gate 1</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-3 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <p><b>Functional (9).</b> Create requests · store and track · check availability · match skills · check workload · assign technician · prevent duplicate assignment <i>(challenge)</i> · handle simultaneous assignment <i>(challenge)</i> · update status.</p>
+            <p><b>Non-functional (5).</b> Response within 2 s · 100% assignment consistency · 100% role-based access · common tasks within 3 steps · 24/7 availability.</p>
+            <p><b>Evidence.</b> 10 use cases (UC-01 to UC-10), 12 acceptance criteria with verification methods, priority table and a requirements traceability matrix.</p>
+          </div>
+        </details>
+
+        <details id="j3" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="03 system architecture">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">03</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">System Architecture</span>
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">Designed · Sprint 1</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-4 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+              <span class="rounded bg-blue-900 px-3 py-2 text-white">Web interface</span>→
+              <span class="rounded bg-blue-700 px-3 py-2 text-white">Application controller</span>→
+              <span class="rounded bg-blue-600 px-3 py-2 text-white">E1 Request</span>→
+              <span class="rounded bg-amber-500 px-3 py-2 text-white">E2 Matching</span>→
+              <span class="rounded bg-amber-600 px-3 py-2 text-white">E3 Concurrency</span>→
+              <span class="rounded bg-sky-700 px-3 py-2 text-white">E4 Status</span>⇄
+              <span class="rounded bg-slate-600 px-3 py-2 text-white">Database</span>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-xl bg-blue-50 p-4"><b>E1 · Service Request Management</b><br>Creates, validates, stores, tracks requests. Owner: Monika.</div>
+              <div class="rounded-xl bg-blue-50 p-4"><b>E2 · Availability &amp; Skill Matching</b><br>Finds eligible technicians. Owner: Abhishek.</div>
+              <div class="rounded-xl bg-blue-50 p-4"><b>E3 · Concurrent Processing &amp; Synchronization</b><br>Safe, conflict-free assignment. Owner: Kavya.</div>
+              <div class="rounded-xl bg-blue-50 p-4"><b>E4 · Service Status &amp; Monitoring</b><br>Status, dashboards, role-based views. Owner: Akshatha.</div>
+            </div>
+            <p><b>Interactions.</b> E1 → E2 (request + required skill) · E2 → E3 (suitable technicians) · E3 → E1 (assignment result) · E1/E3 → E4 (request ID + status).</p>
+            <p class="text-slate-500">Diagrams to add: overall architecture, engine interaction, engine-wise and end-to-end sequence.</p>
+          </div>
+        </details>
+
+        <details id="j4" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="04 data model and api design">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">04</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Data Model and API Design</span>
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">Designed · Sprint 1</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-3 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <div class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="min-w-full text-left">
+                <thead class="bg-slate-50 text-slate-600"><tr><th class="px-3 py-2">Table</th><th class="px-3 py-2">Key fields</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  <tr><td class="px-3 py-2 font-medium">Users</td><td class="px-3 py-2">user_id, name, role</td></tr>
+                  <tr><td class="px-3 py-2 font-medium">Service Requests</td><td class="px-3 py-2">request_id, requester_id, description, required_skill, priority, status</td></tr>
+                  <tr><td class="px-3 py-2 font-medium">Technicians</td><td class="px-3 py-2">technician_id, name, skills, available, workload</td></tr>
+                  <tr><td class="px-3 py-2 font-medium">Assignments</td><td class="px-3 py-2">assignment_id, request_id, technician_id, assignment_status</td></tr>
+                  <tr><td class="px-3 py-2 font-medium">Status History</td><td class="px-3 py-2">history_id, request_id, updated_by, old_status, new_status, changed_at</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><b>Data exchange.</b> Web → E1: request details, skill, priority → request ID + Pending, or error · E1 → E2: request ID + skill → technician IDs · E2 → E3: request ID + candidates → success/failure · Web → E4: request ID + status change → updated status or error.</p>
+          </div>
+        </details>
+
+        <details id="j5" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="05 algorithm and business logic">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">05</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Algorithm and Business Logic</span>
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">Designed · Sprint 1</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-2 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <p><b>E1.</b> Validate required fields, then save; FIFO request queue; commit / rollback on failure.</p>
+            <p><b>E2.</b> Availability filter ∩ skill match ∩ workload filter (set intersection), then rank eligible technicians.</p>
+            <p><b>E3.</b> Mutex / critical section around assignment: recheck availability and save the assignment as one safe database operation; wait and retry on conflict.</p>
+            <p><b>E4.</b> Status state rule: Pending → Assigned → In Progress → Completed; role check before every page or action.</p>
+          </div>
+        </details>
+
+        <details id="j6" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="06 implementation and version control discipline">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">06</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Implementation and Version Control Discipline</span>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">Pending</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-2 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <p>Design is ready for all four engines; coding has not started yet. Order: E1 first, E2 in parallel, E3 once request and technician data exist, E4 connected at integration.</p>
+            <p class="text-slate-500">Commit history and repository link will be added here.</p>
+          </div>
+        </details>
+
+        <details id="j7" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="07 testing and validation">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">07</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Testing and Validation</span>
+            <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-800">Planned</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="space-y-2 border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <p>Planned checks: request creation, technician assignment, two requests for the same technician at once, failed-transaction rollback, multi-thread processing and status updates.</p>
+            <p class="text-slate-500">Results will be added after implementation.</p>
+          </div>
+        </details>
+
+        <details id="j8" class="blk rounded-2xl border border-slate-200 bg-white shadow-sm" data-s="08 documented improvement">
+          <summary class="flex items-center gap-4 p-5">
+            <span class="font-serif text-2xl text-amber-600">08</span>
+            <span class="flex-1 font-serif text-xl text-blue-950">Documented Improvement</span>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">Pending</span>
+            <span class="chev text-slate-400">›</span>
+          </summary>
+          <div class="border-t border-slate-100 p-5 text-sm leading-relaxed text-slate-700">
+            <p>Improvements found during testing and integration will be recorded here with before / after evidence. Initial risks (conflicting assignments, inconsistent data, concurrency complexity, scope creep, limited time) are tracked in the risk register.</p>
+          </div>
+        </details>
+      </div>
+      <p id="none" class="mt-4 hidden text-sm text-slate-500">No section matches your search.</p>
+    </section>
+
+    <!-- Team -->
+    <section id="team">
+      <h2 class="flex items-center gap-3 font-serif text-3xl text-blue-950"><span class="h-9 w-1 rounded bg-gradient-to-b from-blue-800 to-amber-400"></span>Team and roles</h2>
+      <p class="mt-2 text-slate-500">Team 15 · Guide: Pavan Kumar · Department of CS (AI)</p>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-semibold">Monika M. Bhandari</p><p class="mt-1 text-sm text-slate-500">E1 · Service Request Management</p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-semibold">Abhishek N.</p><p class="mt-1 text-sm text-slate-500">E2 · Availability &amp; Skill Matching</p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-semibold">Kavya Manvi</p><p class="mt-1 text-sm text-slate-500">E3 · Concurrent Processing</p></div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5"><p class="font-semibold">Akshatha M.</p><p class="mt-1 text-sm text-slate-500">E4 · Status &amp; Monitoring</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Open the matching block when a sidebar link is clicked, and mark it active
+  const links = document.querySelectorAll('.nav-link');
+  links.forEach(a => a.addEventListener('click', () => {
+    links.forEach(l => l.classList.remove('active'));
+    a.classList.add('active');
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t && t.tagName === 'DETAILS') t.open = true;
+  }));
+  // Search filter
+  document.getElementById('search').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let shown = 0;
+    links.forEach(l => { l.style.display = !q || l.dataset.s.includes(q) ? '' : 'none'; });
+    document.querySelectorAll('.blk').forEach(b => {
+      const ok = !q || b.dataset.s.includes(q) || b.textContent.toLowerCase().includes(q);
+      b.style.display = ok ? '' : 'none'; if (ok) shown++;
+    });
+    document.getElementById('none').classList.toggle('hidden', shown > 0 || !q);
+  });
+</script>
+</body>
+</html>
